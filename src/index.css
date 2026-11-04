@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: Cinzel, Georgia, serif;
+
+  --color-bg: #0b0a08;
+  --color-stone: #16130f;
+  --color-stone-raised: #1d1914;
+  --color-edge: #3a3226;
+  --color-edge-strong: #5a4a32;
+  --color-ink: #ece4d0;
+  --color-muted: #a89f8a;
+  --color-faint: #6f675a;
+  --color-gold: #ffd100;
+  --color-gold-soft: #c9a64a;
+  --color-tooltip: rgb(10 12 28 / 0.94);
+  --color-tooltip-edge: #5d6170;
+  --color-positive: #1eff00;
+  --color-negative: #ff8080;
+  --color-caution: #ffb84d;
+  --color-info: #3fa9ff;
+
+  --color-tier-s: #ff7f7f;
+  --color-tier-a: #ffbf7f;
+  --color-tier-b: #ffdf7f;
+  --color-tier-c: #bfff7f;
+  --color-tier-d: #7fbfff;
+  --color-tier-unknown: #9a8fb0;
+}
+
+@theme inline {
+  --color-accent: var(--class-color, #c9a64a);
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-[15px] leading-normal text-ink;
+    background-image:
+      radial-gradient(ellipse at top, #2a2116 0%, rgb(11 10 8 / 0) 60%),
+      radial-gradient(ellipse at bottom, #15110c 0%, var(--color-bg) 70%);
+    background-attachment: fixed;
+  }
+}
+
+@utility bevel {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 2px 4px rgb(0 0 0 / 0.6);
+}
+
+@utility stone-panel {
+  background: linear-gradient(180deg, var(--color-stone-raised), var(--color-stone));
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 1px 0 rgb(255 255 255 / 0.04),
+    0 6px 18px rgb(0 0 0 / 0.5);
+}
+
+@utility stone-button {
+  background: linear-gradient(#2a241b, #17130e);
+}
+
+@utility stone-button-active {
+  background: linear-gradient(#4a3a1e, #241b0f);
+}
+
+@utility text-engraved {
+  text-shadow: 0 2px 0 #000;
+}
